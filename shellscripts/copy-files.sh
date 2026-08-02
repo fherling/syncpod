@@ -7,7 +7,7 @@ src_dir=/origin
 dest_dir=/destination
 echo "Monitoring $src_dir for new files..."
 # Monitor the source directory for new files
-inotifywait -m -e create --format '%w%f' "$src_dir" |
+inotifywait -m -e close_write --format '%w%f' "$src_dir" |
 while read -r new_file; do
     echo "New file detected: $new_file"
     
