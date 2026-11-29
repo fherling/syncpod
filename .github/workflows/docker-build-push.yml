@@ -15,10 +15,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-    
-    strategy:
-      matrix:
-        platform: [linux/amd64, linux/arm64]  # For macOS and Synology compatibility
 
     steps:
       - name: Checkout code
@@ -54,7 +50,9 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          platforms: ${{ matrix.platform }}
+          # Build both architectures in one job so the tags point to a single
+          # multi-arch manifest (amd64 for PC/Mac, arm64 for Synology).
+          platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
