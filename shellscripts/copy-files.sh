@@ -13,7 +13,7 @@ while read -r new_file; do
     
     # Wait for file to be completely written by checking if size stabilizes
     prev_size=-1
-    current_size=$(stat -s "$new_file" | cut -d' ' -f2 | cut -d= -f2)
+    current_size=$(stat -c %s "$new_file")
     
     echo "Waiting for file to stabilize (initial size: $current_size bytes)"
     
@@ -22,7 +22,7 @@ while read -r new_file; do
         prev_size=$current_size
         echo "Waiting 5 seconds before next check..."
         sleep 5
-        current_size=$(stat -s "$new_file" | cut -d' ' -f2 | cut -d= -f2)
+        current_size=$(stat -c %s "$new_file")
         echo "Current size: $current_size bytes"
     done
     
